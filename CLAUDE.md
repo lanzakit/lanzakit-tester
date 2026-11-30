@@ -6,7 +6,7 @@ Proyecto: MCP server en Python que genera y valida tests pytest con IA.
 
 Paquete Python instalable (`pip install lanzakit-tester`).
 - v0.1.0: publicada en PyPI.
-- v0.2.0: en desarrollo en la rama `feat/v0.2-coverage` (cobertura con pytest-cov + protecciones de seguridad, cierra el issue #1).
+- v0.2.0: publicada en PyPI (30 nov 2026), tag `v0.2.0` en GitHub. Cobertura con pytest-cov + protecciones de seguridad, cierra el issue #1.
 - Landing live en lanzakit.dev.
 Estructura `src/lanzakit_tester/` con build backend hatchling y CLI `lanzakit-tester`.
 
@@ -65,11 +65,6 @@ pytest examples -v
 - Seguridad (v0.2): pytest corre con `_safe_env()` (sin variables sensibles), `save_to` solo acepta `test_*.py` y no sobrescribe sin `overwrite=True`
 - Thinking desactivado para ahorrar tokens (reactivable cuando se quiera)
 
-## Próximos pasos
-
-- Terminar y mergear v0.2.0 (cobertura + seguridad) y publicarla en PyPI
-- Lanzamiento en X/LinkedIn + Product Hunt
-
 ## Deuda técnica menor
 
 No se resuelve antes del lanzamiento (perfeccionismo mata lanzamientos):
@@ -83,8 +78,3 @@ No se resuelve antes del lanzamiento (perfeccionismo mata lanzamientos):
 - Tests en español (comentarios) pero nombres de funciones en inglés
 - Mantener imports ordenados: stdlib → third party → local
 - Modelo API siempre desde constante/config, nunca hardcoded en varias partes
-
-## Pendientes conocidos
-
-- Renombrar repo de `starter-kit` a `lanzakit-tester` antes del lanzamiento público
-- Reservar handle @lanzakit en X/Twitter

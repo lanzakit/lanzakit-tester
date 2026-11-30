@@ -161,3 +161,6 @@ build/
 # Datos de cobertura (pytest-cov)
 .coverage
 .coverage.*
+
+# Notas privadas de Claude Code
+CLAUDE.local.md
