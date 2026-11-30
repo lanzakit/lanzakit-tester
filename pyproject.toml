@@ -35,9 +35,9 @@ dependencies = [
 dev = ["black", "isort"]
 
 [project.urls]
-Homepage = "https://github.com/lanzakit/starter-kit"
-Repository = "https://github.com/lanzakit/starter-kit"
-Issues = "https://github.com/lanzakit/starter-kit/issues"
+Homepage = "https://github.com/lanzakit/lanzakit-tester"
+Repository = "https://github.com/lanzakit/lanzakit-tester"
+Issues = "https://github.com/lanzakit/lanzakit-tester/issues"
 
 [project.scripts]
 lanzakit-tester = "lanzakit_tester.cli:main"

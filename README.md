@@ -60,8 +60,8 @@ python -c "from lanzakit_tester import generate_and_validate_tests; print(genera
 ### Para contribuir
 
 ```bash
-git clone https://github.com/lanzakit/starter-kit.git
-cd starter-kit
+git clone https://github.com/lanzakit/lanzakit-tester.git
+cd lanzakit-tester
 uv venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
 ```
@@ -150,7 +150,7 @@ análisis AST  ──►  prompt a Claude  ──►  tests generados
 
 ## Contribuir
 
-¿Encontraste un bug o tienes una idea? Abre un [issue](https://github.com/lanzakit/starter-kit/issues) o envía un PR. Lee [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el flujo de trabajo.
+¿Encontraste un bug o tienes una idea? Abre un [issue](https://github.com/lanzakit/lanzakit-tester/issues) o envía un PR. Lee [CONTRIBUTING.md](CONTRIBUTING.md) para conocer el flujo de trabajo.
 
 ## Licencia
 
