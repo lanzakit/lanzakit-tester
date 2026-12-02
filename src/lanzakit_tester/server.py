@@ -288,10 +288,15 @@ def generate_and_validate_tests(
         - coverage: cobertura del archivo (percent, missing_lines) o None
         - summary: resumen legible
     """
-    path = Path(file_path)
+    # Rutas absolutas desde el inicio: pytest corre con cwd=path.parent, y una
+    # ruta relativa como examples/test_x.py se resolvería como examples/examples/...
+    path = Path(file_path).resolve()
+    file_path = str(path)
 
     # Paso 1: decidir y validar dónde guardar ANTES de gastar tokens en Claude
-    save_path = Path(save_to) if save_to else path.parent / f"test_{path.stem}.py"
+    save_path = (
+        Path(save_to).resolve() if save_to else path.parent / f"test_{path.stem}.py"
+    )
     save_check = _validate_save_path(save_path, overwrite)
     if "error" in save_check:
         return save_check
@@ -336,9 +341,14 @@ def generate_and_validate_tests(
     # Paso 5: ejecutar pytest midiendo la cobertura del archivo original
     execution = _run_pytest(save_path, source_dir=path.parent, source_file=path)
     coverage = execution.pop("coverage", None)
+    if execution.get("no_tests_collected"):
+        # Sin tests, la "cobertura" solo refleja los imports: no aporta nada
+        coverage = None
 
     # Paso 6: armar resumen
-    if execution.get("all_passed"):
+    if execution.get("no_tests_collected"):
+        summary = f"⚠️ pytest no encontró ningún test en {save_path}."
+    elif execution.get("all_passed"):
         summary = f"✅ {execution['passed']} tests generados y pasaron."
     elif "error" in execution:
         summary = f"⚠️ Tests generados pero no se pudieron ejecutar: {execution['error']}"
@@ -455,6 +465,10 @@ def _read_coverage(report_path: Path, source_file: Path) -> dict | None:
     return None
 
 
+# Código de salida de pytest cuando no recolecta ningún test
+_PYTEST_NO_TESTS_COLLECTED = 5
+
+
 def _run_pytest(
     test_file_path: Path,
     source_dir: Path,
@@ -536,6 +550,8 @@ def _run_pytest(
         "failed": failed,
         "errors": errors,
         "all_passed": result.returncode == 0,
+        # Código de salida 5 de pytest: no se recolectó ningún test
+        "no_tests_collected": result.returncode == _PYTEST_NO_TESTS_COLLECTED,
         "output": output[-2000:],
         "stderr": stderr[-500:] if stderr else "",
         "coverage": coverage,
