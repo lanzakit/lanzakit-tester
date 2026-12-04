@@ -102,6 +102,8 @@ Claude llama a la tool `generate_and_validate_tests` y obtienes un resumen como 
 El archivo `test_tu_archivo.py` queda junto a tu código, listo para correr con `pytest`.
 Si ya existe un `test_tu_archivo.py`, Lanzakit no lo sobrescribe: pídele que use otra ruta o que lo reemplace (`overwrite=True`).
 
+¿Quieres ver casos reales? En [`examples/`](examples/) hay funciones puras, clases con estado, llamadas HTTP mockeadas y lectura de CSV, cada uno con los tests que generó Lanzakit y su cobertura.
+
 ### Seguridad
 
 `generate_and_validate_tests` **ejecuta en tu máquina** los tests que genera la IA. Úsalo solo con código de confianza.
